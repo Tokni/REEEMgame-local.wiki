@@ -16,3 +16,4 @@ The game logic has been implemented in the game based on the spreadsheet. There 
 
 The calculations of indicators and scores are the same as in the spreadsheet. For instance looking at how the GDP is calculated again it can be observed that five constants are used and these correspond to the constants defined in the spreadsheet. Going into the _CalculateValue_ function the first three variables: _gdpLastMonth_, _energySubsidiesLastMonth_ and _investmentInRenewableLastMonth_, are the GDP from last month and the value of the two decisions. The auxiliary value, _sixMonthMinComfort_, called _6 month min avg hous temp comfort_ in the spreadsheet is then calculated the same way as in the spreadsheet. Using these values the GDP is calculated the same way as in the spreadsheet. 
 
+[[images/GDP_implementation.png]]
