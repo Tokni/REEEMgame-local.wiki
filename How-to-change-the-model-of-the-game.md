@@ -1,5 +1,20 @@
 # The Game Model
-The game model and game logic is built up around indicators and participants decisions, and the score which is based on these factors. There are four indicators: air temperature, comfort level, CO2 emissions and GDP. Each role has two decisions: energy subsidies and investment in renewable energy. The score is a combination of three factors: social score, econimic score and environmental score. The indicators have an initial values defined by the developer and they change during the simulation based on participants decisions. The score is then calculated based on these indicators. The indicators and the score are calculated on a monthly basis. 
+The game model and game logic is built up around indicators and participants decisions, and the score which is based on these factors. There are four indicators:
+1. Air temperature
+1. Comfort level
+1. CO2 emissions
+1. GDP
+
+Each role has two decisions: 
+* Energy subsidies
+* Investments in renewable energy
+
+The score is a combination of three factors:
+* Social score
+* Economic score
+* Environmental score
+
+The indicators have an initial values defined by the developer and they change during the simulation based on participants decisions. The score is then calculated based on these indicators. The indicators and the score are calculated on a monthly basis. 
 
 ## The Spreadsheet
 
