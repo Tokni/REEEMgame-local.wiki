@@ -9,4 +9,8 @@ Along the X-axis we have the time with each column representing one month. The i
 
 The rest of the indicators are calculated based on previous values and the decisions and/or the auxiliary values. For instance it can be seen how the value for GDP for role EAST for the second month is calculated based on the value of the previous month, the value of the two decisions, one auxiliary value and five of the constants. (reference to screenshot)
 
-The two roles share the score meaning that they have to cooporate. The scores are calculated based on the value of the indicators that month as well as as a benchmark based on the initial value of the indicators. 
+The two roles share the score,  meaning that they have to cooperate. The scores are calculated based on the value of the indicators that month as well as as a benchmark based on the initial value of the indicators. For instance the social score for the second month is calculated based on the comfort level of EAST and the comfort level for WEST and the benchmark which is sum of the initial comfort levels of EAST and WEST. (reference to screenshot) The combined score is the average of the three score factors: social, environmental and economic score. 
+
+## Implementation
+The game logic has been implemented in the game based on the spread sheet. There are four files that define the game logic. They are located in the [gamelogic folder](https://github.com/Tokni/REEEMgame-local/tree/Develope/ServerModel/gamelogic)gic). 
+
