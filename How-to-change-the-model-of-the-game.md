@@ -1,9 +1,9 @@
 # The Game Model
 The game model and game logic is built up around indicators and participants decisions, and the score which is based on these factors. There are four indicators: air temperature, comfort level, CO2 emissions and GDP. Each role has two decisions: energy subsidies and investment in renewable energy. The score is a combination of three factors: social score, econimic score and environmental score. The indicators have an initial values defined by the developer and they change during the simulation based on participants decisions. The score is then calculated based on these indicators. The indicators and the score are calculated on a monthly basis. 
 
-## The Spread Sheet
+## The Spreadsheet
 
-The game logic is defined in this spread sheet. At the left hand side all the indicators, decisions and scores are listed for each role as well as some auxiliary values. Furthermore a list of constants has been defined. (Reference to screenshot) The constants are defined manually while the auxiliary values are calculated based on indicators and decisions. 
+The game logic is defined in this spreadsheet. At the left hand side all the indicators, decisions and scores are listed for each role as well as some auxiliary values. Furthermore a list of constants has been defined. (Reference to screenshot) The constants are defined manually while the auxiliary values are calculated based on indicators and decisions. 
 
 Along the X-axis we have the time with each column representing one month. The initial values for the indicators are defined manually. These columns are marked by a yellow colour. For comfort level, CO2 emissions and GDP this is just the very first value while for air temperature these are the values for the first year. (Reference to screenshot)
 
@@ -12,5 +12,7 @@ The rest of the indicators are calculated based on previous values and the decis
 The two roles share the score,  meaning that they have to cooperate. The scores are calculated based on the value of the indicators that month as well as as a benchmark based on the initial value of the indicators. For instance the social score for the second month is calculated based on the comfort level of EAST and the comfort level for WEST and the benchmark which is sum of the initial comfort levels of EAST and WEST. (reference to screenshot) The combined score is the average of the three score factors: social, environmental and economic score. 
 
 ## Implementation
-The game logic has been implemented in the game based on the spread sheet. There are four files that define the game logic. They are located in the [gamelogic folder](https://github.com/Tokni/REEEMgame-local/tree/Develope/ServerModel/gamelogic)gic). 
+The game logic has been implemented in the game based on the spreadsheet. There are four files that define the game logic: availableData.ts contains the indicators, the auxiliary values and the constants, decision.ts contains the decisions, keyPerformanceIndicators.ts contains the score and mainGameLogic.ts contains functions for binding it all together. They are located in the [gamelogic folder](https://github.com/Tokni/REEEMgame-local/tree/Develope/ServerModel/gamelogic) (update to master branch when ready). 
+
+The calculations of indicators and scores are the same as in the spreadsheet. For instance looking at how the GDP is calculated again it can be observed that five constants are used and these correspond to the constants defined in the spreadsheet. Going into the _CalculateValue_ function the first three variables: _gdpLastMonth_, _energySubsidiesLastMonth_ and _investmentInRenewableLastMonth_, are the GDP from last month and the value of the two decisions. The auxiliary value, _sixMonthMinComfort_, called _6 month min avg hous temp comfort_ in the spreadsheet is then calculated the same way as in the spreadsheet. Using these values the GDP is calculated the same way as in the spreadsheet. 
 
