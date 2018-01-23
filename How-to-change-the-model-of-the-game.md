@@ -3,9 +3,11 @@ The game model and game logic is built up around indicators and participants dec
 
 ## The Spreadsheet
 
-The game logic is defined in this spreadsheet. At the left hand side all the indicators, decisions and scores are listed for each role as well as some auxiliary values. Furthermore a list of constants has been defined. (Reference to screenshot) The constants are defined manually while the auxiliary values are calculated based on indicators and decisions. 
+The game logic is defined in this spreadsheet (add link to spreadsheet). At the left hand side all the indicators, decisions and scores are listed for each role as well as some auxiliary values. Furthermore a list of constants has been defined. The constants are defined manually while the auxiliary values are calculated based on indicators and decisions. 
 
 Along the X-axis we have the time with each column representing one month. The initial values for the indicators are defined manually. These columns are marked by a yellow colour. For comfort level, CO2 emissions and GDP this is just the very first value while for air temperature these are the values for the first year. (Reference to screenshot)
+
+[[/images/manuallyAddedData.PNG|spreadsheet]]
 
 The rest of the indicators are calculated based on previous values and the decisions and/or the auxiliary values. For instance it can be seen how the value for GDP for role EAST for the second month is calculated based on the value of the previous month, the value of the two decisions, one auxiliary value and five of the constants. (reference to screenshot)
 
@@ -14,6 +16,6 @@ The two roles share the score,  meaning that they have to cooperate. The scores 
 ## Implementation
 The game logic has been implemented in the game based on the spreadsheet. There are four files that define the game logic: availableData.ts contains the indicators, the auxiliary values and the constants, decision.ts contains the decisions, keyPerformanceIndicators.ts contains the score and mainGameLogic.ts contains functions for binding it all together. They are located in the [gamelogic folder](https://github.com/Tokni/REEEMgame-local/tree/Develope/ServerModel/gamelogic) (update to master branch when ready). 
 
-The calculations of indicators and scores are the same as in the spreadsheet. For instance looking at how the GDP is calculated again it can be observed that five constants are used and these correspond to the constants defined in the spreadsheet. Going into the _CalculateValue_ function the first three variables: _gdpLastMonth_, _energySubsidiesLastMonth_ and _investmentInRenewableLastMonth_, are the GDP from last month and the value of the two decisions. The auxiliary value, _sixMonthMinComfort_, called _6 month min avg hous temp comfort_ in the spreadsheet is then calculated the same way as in the spreadsheet. Using these values the GDP is calculated the same way as in the spreadsheet. The function can be seen in the screenshot below. 
+The calculations of indicators and scores are the same as in the spreadsheet. For instance looking at how the GDP is calculated again it can be observed that five constants are used and these correspond to the constants defined in the spreadsheet. Going into the _CalculateValue_ function the first three variables: _gdpLastMonth_, _energySubsidiesLastMonth_ and _investmentInRenewableLastMonth_, are the GDP from last month and the value of the two decisions. The auxiliary value, _sixMonthMinComfort_, called _6 month min avg hous temp comfort_ in the spreadsheet, is then calculated the same way as in the spreadsheet. Using these values the GDP is calculated the same way as in the spreadsheet. The function can be seen in the screenshot below. 
 [[/images/GDP_implementation.PNG|screenshot of GDP]]
 
