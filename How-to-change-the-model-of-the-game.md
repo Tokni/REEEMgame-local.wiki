@@ -5,13 +5,17 @@ The game model and game logic is built up around indicators and participants dec
 
 The game logic is defined in this spreadsheet (add link to spreadsheet). At the left hand side all the indicators, decisions and scores are listed for each role as well as some auxiliary values. Furthermore a list of constants has been defined. The constants are defined manually while the auxiliary values are calculated based on indicators and decisions. 
 
-Along the X-axis we have the time with each column representing one month. The initial values for the indicators are defined manually. These columns are marked by a yellow colour. For comfort level, CO2 emissions and GDP this is just the very first value while for air temperature these are the values for the first year. (Reference to screenshot)
+Along the X-axis we have the time with each column representing one month. The initial values for the indicators are defined manually. These columns are marked by a yellow colour in the image below. For comfort level, CO2 emissions and GDP this is just the very first value while for air temperature these are the values for the first year. 
 
 [[/images/manuallyAddedData.PNG|spreadsheet]]
 
-The rest of the indicators are calculated based on previous values and the decisions and/or the auxiliary values. For instance it can be seen how the value for GDP for role EAST for the second month is calculated based on the value of the previous month, the value of the two decisions, one auxiliary value and five of the constants. (reference to screenshot)
+The rest of the indicators are calculated based on previous values and the decisions and/or the auxiliary values. For instance it can be seen how the value for GDP for role EAST for the second month is calculated based on the value of the previous month, the value of the two decisions, one auxiliary value and five of the constants. The images below show how this is calculated in the spreadsheet. 
 
-The two roles share the score,  meaning that they have to cooperate. The scores are calculated based on the value of the indicators that month as well as as a benchmark based on the initial value of the indicators. For instance the social score for the second month is calculated based on the comfort level of EAST and the comfort level for WEST and the benchmark which is sum of the initial comfort levels of EAST and WEST. (reference to screenshot) The combined score is the average of the three score factors: social, environmental and economic score. 
+[[/images/GDP_calc1.PNG|spreadsheet]] [[/images/GDP_calc2.PNG|spreadsheet]]
+
+The two roles share the score,  meaning that they have to cooperate. The scores are calculated based on the value of the indicators that month as well as as a benchmark based on the initial value of the indicators. For instance the social score for the second month is calculated based on the comfort level of EAST and the comfort level for WEST and the benchmark which is sum of the initial comfort levels of EAST and WEST. The image below shows a screenshot of this calculation. The combined score is the average of the three score factors: social, environmental and economic score. 
+
+[[/images/calcSocial.PNG|spreadsheet]]
 
 ## Implementation
 The game logic has been implemented in the game based on the spreadsheet. There are four files that define the game logic: availableData.ts contains the indicators, the auxiliary values and the constants, decision.ts contains the decisions, keyPerformanceIndicators.ts contains the score and mainGameLogic.ts contains functions for binding it all together. They are located in the [gamelogic folder](https://github.com/Tokni/REEEMgame-local/tree/Develope/ServerModel/gamelogic) (update to master branch when ready). 
