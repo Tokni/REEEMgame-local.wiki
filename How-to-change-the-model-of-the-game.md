@@ -39,7 +39,7 @@ The game logic has been implemented in the game based on the spreadsheet. There 
 *  keyPerformanceIndicators.ts contains the score 
 *  mainGameLogic.ts contains functions for binding it all together. 
 
-They are located in the [gamelogic folder](https://github.com/Tokni/REEEMgame-local/tree/Develope/ServerModel/gamelogic) (update to master branch when ready). The initial values of the indicators are defined in the file [Overlay.ts](https://github.com/Tokni/REEEMgame-local/tree/Develope/ServerModel/Overlay.ts).
+They are located in the [gamelogic folder](https://github.com/Tokni/REEEMgame-local/tree/master/ServerModel/gamelogic). The initial values of the indicators are defined in the file [Overlay.ts](https://github.com/Tokni/REEEMgame-local/tree/master/ServerModel/Overlay.ts).
 
 
 The calculations of indicators and scores are the same as in the spreadsheet. For instance looking at how the GDP is calculated again it can be observed that five constants are used and these correspond to the constants defined in the spreadsheet. Going into the _CalculateValue_ function the first three variables: _gdpLastMonth_, _energySubsidiesLastMonth_ and _investmentInRenewableLastMonth_, are the GDP from last month and the value of the two decisions. The auxiliary value, _sixMonthMinComfort_, called _6 month min avg hous temp comfort_ in the spreadsheet, is then calculated. Using these values the GDP is calculated as in the spreadsheet. The function can be seen in the screenshot below. 
@@ -109,4 +109,4 @@ The first and most straightforward way of changing the model is to modify consta
 
 ## Modifying Calcuations
 
-The indicators are calculated using the _CalculateValue_ functions in the file _availableData.ts_. These functions, or the auxiliary functions, can be modified to change the development of the indicators over time. 
+The indicators are calculated using the _CalculateValue_ functions in the file _availableData.ts_. These functions, or the auxiliary functions, can be modified to change the development of the indicators over time. The scores are calculated using the _CalculateScore_ functions in the file _keyPerformanceIndicators.ts_. These functions can be modified to change how the score is defined based on the indicators. 
