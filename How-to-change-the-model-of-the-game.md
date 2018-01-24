@@ -109,7 +109,7 @@ The first and most straightforward way of changing the model is to modify consta
 
 ## Modifying Calculations
 
-Another way to change the model is to modify the calculations of the indicators and scores. The indicators are calculated using the _CalculateValue_ functions in the file _availableData.ts_. These functions, or the auxiliary functions, can be modified to change the development of the indicators over time. The code below shows the _CalculateValue_ function for GDP. To change how GDP is calculate the definition of _gdpValue_ can be modified. 
+Another way to change the model is to modify the calculations of the indicators and scores. The indicators are calculated using the _CalculateValue_ functions in the file _availableData.ts_. These functions, or the auxiliary functions, can be modified to change the development of the indicators over time. The code below shows the _CalculateValue_ function for GDP. To change how GDP is calculate the definition of _gdpValue_ can be modified in the function below.
 
 ```javascript
 CalculateValue(month: number, energySubsidies: EnergySubsidies, investmentInRenewables: InvestmentInRenewables,
@@ -127,7 +127,19 @@ CalculateValue(month: number, energySubsidies: EnergySubsidies, investmentInRene
 }
 ```
 
-The scores are calculated using the _CalculateScore_ functions in the file _keyPerformanceIndicators.ts_. These functions can be modified to change how the score is defined based on the indicators. 
+The scores are calculated using the _CalculateScore_ functions in the file _keyPerformanceIndicators.ts_. These functions can be modified to change how the score is defined based on the indicators. The code below shows the _CalculateScore_ function for Social score. To change how the social score is defined, the definition of _score_ can be modified. 
+
+```javascript
+CalculateScore(month: number, comfortableHousingTemperature: Array<ComfortableHousingTemperature>) {
+    let calculatedSum = 0;
+    for (var organizationID = 0; organizationID <= 1; organizationID++) {
+        calculatedSum += comfortableHousingTemperature[organizationID].getMonthsValue(month);
+    }
+    let calculatedScore = calculatedSum / this.benchmark * this._multiplier;
+    let score = calculatedScore > 100 ? 100 : (calculatedScore < 0 ? 0 : calculatedScore);
+    this.scorePush = score;
+}
+```
 
 ## Introducing New Indicators or Scores
 The final way the model can be changed is to introduce new indicators or score factors. This is somewhat more complicated and requires more work. 
