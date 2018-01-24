@@ -33,9 +33,60 @@ The two roles share the score,  meaning that they have to cooperate. The scores 
 [[/images/calcSocial.PNG|spreadsheet]]
 
 ## Implementation
-The game logic has been implemented in the game based on the spreadsheet. There are four files that define the game logic: availableData.ts contains the indicators, the auxiliary values and the constants, decision.ts contains the decisions, keyPerformanceIndicators.ts contains the score and mainGameLogic.ts contains functions for binding it all together. They are located in the [gamelogic folder](https://github.com/Tokni/REEEMgame-local/tree/Develope/ServerModel/gamelogic) (update to master branch when ready). The initial values of the indicators are defined in the file [Overlay.ts](https://github.com/Tokni/REEEMgame-local/tree/Develope/ServerModel/Overlay.ts).
+The game logic has been implemented in the game based on the spreadsheet. There are four files that define the game logic:
+*  availableData.ts contains the indicators the auxiliary values and the constants
+*  decision.ts contains the decisions
+*  keyPerformanceIndicators.ts contains the score 
+*  mainGameLogic.ts contains functions for binding it all together. 
+
+They are located in the [gamelogic folder](https://github.com/Tokni/REEEMgame-local/tree/Develope/ServerModel/gamelogic) (update to master branch when ready). The initial values of the indicators are defined in the file [Overlay.ts](https://github.com/Tokni/REEEMgame-local/tree/Develope/ServerModel/Overlay.ts).
 
 
 The calculations of indicators and scores are the same as in the spreadsheet. For instance looking at how the GDP is calculated again it can be observed that five constants are used and these correspond to the constants defined in the spreadsheet. Going into the _CalculateValue_ function the first three variables: _gdpLastMonth_, _energySubsidiesLastMonth_ and _investmentInRenewableLastMonth_, are the GDP from last month and the value of the two decisions. The auxiliary value, _sixMonthMinComfort_, called _6 month min avg hous temp comfort_ in the spreadsheet, is then calculated. Using these values the GDP is calculated as in the spreadsheet. The function can be seen in the screenshot below. 
-[[/images/GDP_implementation.PNG|screenshot of GDP]]
 
+```javascript
+export class GDPperPerson extends AvailableData {
+    protected m_name = "GDPperPerson";
+
+    private subsidiesImpactOnNextYearsGDP: number = -0.00002;
+    private renewInvestImpactOnNextYearsGDP: number = -0.00002;
+    private sixMonthMinComfortImpactOnGDP: number = 0.0001;
+    private sixMonthMinComfortImpactOnGDPthreshold: number = 80;
+    private defaultGrowth: number = 0.002;
+    
+    private maxPastMonths: number = 6;
+
+    CalculateValue(month: number, energySubsidies: EnergySubsidies, investmentInRenewables: InvestmentInRenewables,
+        comfortableHousingTemperature: ComfortableHousingTemperature) {
+        let gdpLastMonth = this.getMonthsValue(month - 1);
+        let energySubsidiesLastMonth = energySubsidies.GetMonthsDecision(month - 1);
+        let investmentInRenewableLastMonth = investmentInRenewables.GetMonthsDecision(month - 1);
+        let fromMonth = ((month) > this.maxPastMonths) ? (month) - this.maxPastMonths : 0;
+        let sixMonthMinComfort = comfortableHousingTemperature.GetPastMinimum(fromMonth, month - 1);
+        let gdpValue = gdpLastMonth * (1 + energySubsidiesLastMonth * this.subsidiesImpactOnNextYearsGDP
+            + investmentInRenewableLastMonth * this.renewInvestImpactOnNextYearsGDP
+            + (sixMonthMinComfort - this.sixMonthMinComfortImpactOnGDPthreshold) * this.sixMonthMinComfortImpactOnGDP)
+            * (1 + this.defaultGrowth);
+        this.valuePush = gdpValue;
+    }
+}
+```
+
+Looking at how the social score is calculated it can again be observed how this is the same as in the spreadsheet. The benchmark has been hardcoded in the code but is the same as in the spreadsheet. It can then be seen how the calculations are carried out using the _comfortableHousingTemperature_, which is called _comfort level_ in the spreadsheet. The code for the calculations is listed below.
+
+``` javascript
+export class SocialKPI extends KeyPerformanceIndicators {
+
+    private benchmark: number = 100;
+
+    CalculateScore(month: number, comfortableHousingTemperature: Array<ComfortableHousingTemperature>) {
+        let calculatedSum = 0;
+        for (var organizationID = 0; organizationID <= 1; organizationID++) {
+            calculatedSum += comfortableHousingTemperature[organizationID].getMonthsValue(month);
+        }
+        let calculatedScore = calculatedSum / this.benchmark * this._multiplier;
+        let score = calculatedScore > 100 ? 100 : (calculatedScore < 0 ? 0 : calculatedScore);
+        this.scorePush = score;
+    }
+}
+```
