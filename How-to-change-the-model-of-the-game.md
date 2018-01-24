@@ -91,3 +91,11 @@ export class SocialKPI extends KeyPerformanceIndicators {
 }
 ```
 
+# How to Change the Model
+
+Changing the model can be separated into three stages:
+* Modifying variables
+* Modifying calculations
+* Introducing new indicators or scores
+
+The first and most straightforward way of changing the model is to modify constants or the initial values of the indicators. The constants in the bottom of the spreadsheet are located in the different classes of _AvailableData.ts_. These can be modified to change how the indicators change during the simulation. The initial values of the indicators 
