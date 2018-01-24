@@ -127,7 +127,7 @@ CalculateValue(month: number, energySubsidies: EnergySubsidies, investmentInRene
 }
 ```
 
-The scores are calculated using the _CalculateScore_ functions in the file _keyPerformanceIndicators.ts_. These functions can be modified to change how the score is defined based on the indicators. The code below shows the _CalculateScore_ function for Social score. To change how the social score is defined, the definition of _score_ can be modified. 
+The scores are calculated using the _CalculateScore_ functions in the file _keyPerformanceIndicators.ts_. These functions can be modified to change how the score is defined based on the indicators. The code below shows the _CalculateScore_ function for social score. To change how the social score is defined, the definition of _score_ can be modified in this function. 
 
 ```javascript
 CalculateScore(month: number, comfortableHousingTemperature: Array<ComfortableHousingTemperature>) {
