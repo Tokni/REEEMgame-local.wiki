@@ -93,7 +93,7 @@ export class SocialKPI extends KeyPerformanceIndicators {
 
 # How to Change the Model
 
-Changing the model can be separated into three stages:
+Changing the model can be divided into three stages:
 * Modifying variables
 * Modifying calculations
 * Introducing new indicators or scores
@@ -109,3 +109,4 @@ The first and most straightforward way of changing the model is to modify consta
 
 ## Modifying Calcuations
 
+The indicators are calculated using the _CalculateValue_ functions in the file _availableData.ts_. These functions, or the auxiliary functions, can be modified to change the development of the indicators over time. 
