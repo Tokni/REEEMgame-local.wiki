@@ -90,3 +90,4 @@ export class SocialKPI extends KeyPerformanceIndicators {
     }
 }
 ```
+
