@@ -24,25 +24,25 @@ Along the X-axis we have the time with each column representing one month. The i
 
 [[/images/manuallyAddedData.PNG|spreadsheet]]
 
-The rest of the indicators are calculated based on previous values and the decisions and/or the auxiliary values. For instance it can be seen how the value for GDP for role EAST for the second month is calculated based on the value of the previous month, the value of the two decisions, one auxiliary value and five of the constants. The images below show how this is calculated in the spreadsheet. 
+The rest of the indicators are calculated based on previous values and the decisions and/or the auxiliary values. For instance it can be seen how the value for GDP for role EAST for the second month is calculated based on the value of the previous month, the values of the two decisions, one auxiliary value and five of the constants. The images below show how this is calculated in the spreadsheet. 
 
 [[/images/GDP_calc1.PNG|spreadsheet]] [[/images/GDP_calc2.PNG|spreadsheet]]
 
-The two roles share the score,  meaning that they have to cooperate. The scores are calculated based on the value of the indicators that month as well as as a benchmark based on the initial value of the indicators. For instance the social score for the second month is calculated based on the comfort level of EAST and the comfort level for WEST and the benchmark which is sum of the initial comfort levels of EAST and WEST. The image below shows a screenshot of this calculation. The combined score is the average of the three score factors: social, environmental and economic score. 
+The two roles share the score, meaning that they have to cooperate. The scores are calculated based on the values of the indicators that month as well as a benchmark based on the initial values of the indicators. For instance the social score for the second month is calculated based on the comfort level of EAST and the comfort level for WEST and the benchmark which is sum of the initial comfort levels of EAST and WEST. The image below shows a screenshot of this calculation. The combined score is the average of the three score factors: social, environmental and economic score. 
 
 [[/images/calcSocial.PNG|spreadsheet]]
 
 ## Implementation
 The game logic has been implemented in the game based on the spreadsheet. There are four files that define the game logic:
-*  availableData.ts contains the indicators the auxiliary values and the constants
+*  availableData.ts contains the indicators, the auxiliary values and the constants
 *  decision.ts contains the decisions
 *  keyPerformanceIndicators.ts contains the score 
-*  mainGameLogic.ts contains functions for binding it all together. 
+*  mainGameLogic.ts is resposible for binding it all together. 
 
 They are located in the [gamelogic folder](https://github.com/Tokni/REEEMgame-local/tree/master/ServerModel/gamelogic). The initial values of the indicators are defined in the file [Overlay.ts](https://github.com/Tokni/REEEMgame-local/tree/master/ServerModel/Overlay.ts).
 
 
-The calculations of indicators and scores are the same as in the spreadsheet. For instance looking at how the GDP is calculated again it can be observed that five constants are used and these correspond to the constants defined in the spreadsheet. Going into the _CalculateValue_ function the first three variables: _gdpLastMonth_, _energySubsidiesLastMonth_ and _investmentInRenewableLastMonth_, are the GDP from last month and the value of the two decisions. The auxiliary value, _sixMonthMinComfort_, called _6 month min avg hous temp comfort_ in the spreadsheet, is then calculated. Using these values the GDP is calculated as in the spreadsheet. The function can be seen in the screenshot below. 
+The calculations of indicators and scores are the same as in the spreadsheet. For instance looking at how the GDP is calculated again it can be observed that five constants are used and these correspond to the constants defined in the spreadsheet. Going into the _CalculateValue_ function the first three variables: _gdpLastMonth_, _energySubsidiesLastMonth_ and _investmentInRenewableLastMonth_, are the GDP from last month and the values of the two decisions. The auxiliary value, _sixMonthMinComfort_, called _6 month min avg hous temp comfort_ in the spreadsheet, is then calculated. Using these values the GDP is calculated as in the spreadsheet. The code is listed below. 
 
 ```javascript
 export class GDPperPerson extends AvailableData {
