@@ -1,9 +1,9 @@
 # The Game Model
 The game model and game logic is built up around indicators and participants decisions, and the score which is based on these factors. There are four indicators:
-1. Air temperature
-1. Comfort level
-1. CO2 emissions
-1. GDP
+* Air temperature
+* Comfort level
+* CO2 emissions
+* GDP
 
 Each role has two decisions: 
 * Energy subsidies
