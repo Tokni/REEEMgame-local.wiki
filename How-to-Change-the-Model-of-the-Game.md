@@ -146,12 +146,12 @@ A new decision can be introduced by adding it to the scenario in index.ts. In th
 ```javascript
 var newDecision1 = new Decision("newDec1", "New Decision", 0, 0, 100, "D", "New decision description");
 var newDecision2 = new Decision("newDec2", "New Decision", 0, 0, 100, "D", "New decision description");
-
 ```
-The constructor of Decision takes the following arguments: 
+The code below shows the arguments of the constructor of Decision.
+```javascript
 constructor(p_id, p_name, p_value, p_minValue, p_maxValue, p_unit, p_description)
-
-For these decision the ids are "newDec1" and "newDec2", the name is  "New Decision", the initial value is 0, the minimum value is 0, the maximum value is 100, the unit is “D” and the description is  “New decision description”. When the roles are created it is defined which decisions they each have access to. The code below shows how role EAST is created. To give participants access to your new decision you need to add it to the decision list of at least one of the roles. In this example newDecision1 should be added to role1 and newDecision2 should be added to role2. 
+```
+For this decision the ids are "newDec1" and "newDec2", the name is  "New Decision", the initial value is 0, the minimum value is 0, the maximum value is 100, the unit is “D” and the description is  “New decision description”. When the roles are created it is defined which decisions they each have access to. The code below shows how role EAST is created. To give participants access to your new decision you need to add it to the decision list of at least one of the roles. In this example newDecision1 should be added to role1 and newDecision2 should be added to role2. 
 ```javascript
 var role1: Role = new Role("East", [dec1, dec2], [ind2, ind3, ind4], 'AA3939');
 ```
