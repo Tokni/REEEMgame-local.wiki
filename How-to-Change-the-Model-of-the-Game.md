@@ -206,5 +206,6 @@ CalculateValue is invoked from CalculateMonthValues in mainGameLogic.ts and the 
 this.gdpPerPerson[orgID].CalculateValue(month, this.energySubsidies[orgID], this.investmentInRenewables[orgID], this.comfortableHousingTemperature[orgID], this.newDecision[orgID]);
 ```
 
+The code that has been created for this example is included in the source code and is ready for you to fill in your own new decision. Some of the code has been commented out to prevent it from influencing the game before a new decision has been created. 
 
 
