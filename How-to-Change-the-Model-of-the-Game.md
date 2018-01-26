@@ -155,6 +155,12 @@ For this decision the ids are "newDec1" and "newDec2", the name is  "New Decisio
 ```javascript
 var role1: Role = new Role("East", [dec1, dec2], [ind2, ind3, ind4], 'AA3939');
 ```
+
+After the new decision has been added to the role should look like this:
+```javascript
+var role1: Role = new Role("East", [dec1, dec2, newDecision1], [ind2, ind3, ind4], 'AA3939');
+```
+
 By doing this the new decision has been created and is visible to the chosen role, but it does not yet influence the indicators. To add the value of this decision to the game logic some modifications of the files in gameLogic is required. First the new decision must be added to decision.ts. Decision is an abstract class and the new decision only needs to be an empty class that extends this class in the same way as the two original decisions. The code below shows this. This can be found in the bottom of the file decision.ts. 
 
 ```javascript
