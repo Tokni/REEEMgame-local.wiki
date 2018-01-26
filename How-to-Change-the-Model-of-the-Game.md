@@ -181,7 +181,12 @@ The new decision array needs to be initialized in the same way as the other deci
 ```javascript
 this.newDecision.push(new NewDecision(organizationID));
 ```
-The new decision also needs to be added to the ResetWorld() function by adding this.newDecision[organizationID].reset(); to the loop and setting the initial values by adding:
+The new decision also needs to be added to the ResetWorld() function by adding
+```
+this.newDecision[organizationID].reset(); 
+```
+
+to the loop and setting the initial values by adding:
 ```javascript
  this.newDecision[0].decisionValuePush = 0;
  this.newDecision[1].decisionValuePush = 0;
@@ -190,7 +195,7 @@ Now the value of the new decision needs to be added to the game logic. This is d
 ```javascript
 this.newDecision[orgID].decisionValuePush = aNewDecision[orgID];
 ```
-The CalculateMonthValues function is invoked from the function executeTick in ModelDev.ts and the value of the new decision needs to be added here. Below it is shown how the value of the new decision is added here. 
+The CalculateMonthValues function is invoked from the function executeTick in ModelDev.ts and the value of the new decision needs to be added as an argument to CalculateMonthValues here. Below it is shown how the value of the new decision is added. 
 ```javascript
 this.m_currentScenario.getGameLogic().CalculateMonthValues(this.m_time, this.m_time, [dec.East.SubEast, dec.West.SubWest], [dec.East.ResEast, dec.West.ResWest], [dec.East.newDec1, dec.West.newDec2]);
  ```               
